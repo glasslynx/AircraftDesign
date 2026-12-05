@@ -24,9 +24,7 @@ from .design import WingBoxDesign
 from .geometry import WingGeometry
 
 
-# --------------------------------------------------------------------------- #
-#  torsion constant (from torsion.py)                                          #
-# --------------------------------------------------------------------------- #
+#  torsion constant (from torsion.py)
 def polygon_area(Q: np.ndarray) -> float:
     """Shoelace formula for the area of a polygon (vertices in order)."""
     x, z = Q[:, 0], Q[:, 1]
@@ -68,9 +66,8 @@ def torsion_constant(corners, t, t_mid=None, f_mid=None):
     return 1.0 / k, np.array([q1, q2 - q1, q2])
 
 
-# --------------------------------------------------------------------------- #
-#  one section (from Geometry_and_Bending.compute_section)                     #
-# --------------------------------------------------------------------------- #
+
+#  one section (from Geometry_and_Bending.compute_section)
 def stringer_x(x_front: float, x_rear: float, n: int) -> np.ndarray:
     """n stringers spaced evenly between the spars (none on the spars themselves)."""
     k = np.arange(1, n + 1)
@@ -143,9 +140,8 @@ def compute_section(y: float, design: WingBoxDesign, geom: WingGeometry) -> dict
     )
 
 
-# --------------------------------------------------------------------------- #
-#  spanwise distribution                                                       #
-# --------------------------------------------------------------------------- #
+
+#  spanwise distribution
 _ARRAYS = ("chord", "area", "x_c", "z_c", "I_xx", "J", "h_f", "h_r", "h_mid", "width",
            "t_skin_top", "t_skin_bot", "t_front_spar", "t_rear_spar", "t_mid_spar",
            "n_str_top", "n_str_bot", "A_str_top", "A_str_bot", "n_cells",

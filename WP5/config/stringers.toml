@@ -1,0 +1,65 @@
+# =============================================================================
+#  WP5.1 inputs for COLUMN BUCKLING OF THE STRINGERS (columnbuckling.py), group A11.
+#  The wing-box designs themselves (skins, spars, stringer counts and areas) stay in
+#  config/designs.toml; this file only adds what WP5 needs on top of WP4:
+#    1. the rib layout (column length of the stringers = rib pitch), and
+#    2. the L-stringer cross-section (reader WP5.1: L-shaped, no bulbs or lips).
+#  Units: mm, mm2, m for spanwise positions.
+# =============================================================================
+
+[column]
+K           = 1.0        # end-fixity factor, reader App. F.3. 1 = pinned at both ribs.
+                         # A stringer runs continuously over many equal bays, so its lowest
+                         # mode alternates bay to bay and every rib is an inflection point:
+                         # each bay buckles as pinned-pinned. K = 4 (clamped) is unconservative.
+sigma_yc    = 450.0e6    # compressive yield [Pa]; failure stress is min(sigma_cr, sigma_yc).
+                         # Taken equal to the tensile yield of AL2024-T81 (aircraft.toml).
+
+# -----------------------------------------------------------------------------
+#  Rib layout (the same for every design unless a design overrides it below)
+# -----------------------------------------------------------------------------
+[ribs]
+# Target rib pitch [mm], linear in eta = y/(b/2). Between two fixed ribs the segment is
+# split into equal bays no longer than the local target pitch.
+pitch_mm   = { eta = [0.0, 1.0], val = [500.0, 500.0] }
+# Fixed ribs [m] besides the root (0) and the tip (b/2), which are always there:
+#   main gear (aircraft.toml [main_gear] y), engine pylon ([engine] y_engine) and the
+#   fuel-tank end (tank_eta_end * b/2) are added automatically, as is every station
+#   where a design's stringer count steps or its mid spar ends (no stringer ends mid-bay).
+extra_y_m  = []
+
+# -----------------------------------------------------------------------------
+#  L-stringer section per design. Two ways to give it:
+#
+#  (a) shape = "from_area": keep the stringer AREA from designs.toml (so all WP4
+#      results stay as they are) and derive the legs from two shape ratios:
+#          b_over_a = standing leg / flange on the skin   (1.0 = equal legs)
+#          a_over_t = flange width / wall thickness        (10-15 is realistic)
+#
+#  (b) shape = "dims": give the legs and wall directly (spanwise like designs.toml):
+#          a_mm (flange on the skin), b_mm (standing leg, total height), t_mm (wall)
+#      The stringer area in designs.toml is then REPLACED by this section's area
+#      for the whole analysis (I_xx, stresses, mass), so everything stays consistent.
+#      Optional *_bottom keys (a_bottom_mm, ...) default to the top values.
+# -----------------------------------------------------------------------------
+[stringer.A]
+shape    = "from_area"
+b_over_a = 1.0
+a_over_t = 12.0
+
+[stringer.B]
+shape    = "from_area"
+b_over_a = 1.0
+a_over_t = 12.0
+
+[stringer.C]
+shape    = "from_area"
+b_over_a = 1.0
+a_over_t = 12.0
+
+# Example of explicit dimensions (uncomment and replace a block above):
+# [stringer.A]
+# shape = "dims"
+# a_mm  = 40.0
+# b_mm  = 40.0
+# t_mm  = { eta = [0.0, 1.0], val = [3.5, 2.0] }

@@ -1,1 +1,5 @@
-
+# First import every inputs needed : Bending moment, moment of area, z position (relative to centroid), Maximum loading - N (maybe should be calculated), Cross sectional Area)
+# Calculate the stress on diffirent component
+# Find/import/calculate the maximum stress that each element can withstand
+# calculate and find lowest safety margin
+# All fucntion of y, then create a graph of safety margin as y 

@@ -1,0 +1,49 @@
+\begin{table}[H]
+    \centering
+    \caption{Design options for the trade-off: full definition per wing section (spar webs constant over the span; skin upper = lower; stringers as number $\times$ type, upper / lower skin; masses of both wings).}
+    \label{tab:options}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{} l c c c @{}}
+        \toprule
+        \textbf{Parameter} & \textbf{\textcolor{desA}{Option A}} & \textbf{\textcolor{desB}{Option B}} & \textbf{\textcolor{desC}{Option C}} \\
+         & \footnotesize \makecell{skin-dominated} & \footnotesize \makecell{stringer-dominated} & \footnotesize \makecell{spar-dominated,\\ 3-spar inboard} \\
+        \midrule
+        Spar webs, front / rear [mm] & 7.5 / 5 & 7.5 / 5.5 & 6 / 4.5 \\
+        Third spar [mm] & -- & -- & \makecell{5.5 at 0.45$c$,\\ root to 4.46 m} \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Section 1: root -- main gear, $y$ = 0.00--2.40 m}} \\
+        \quad Rib pitch [mm] & 420 & 440 & 440 \\
+        \quad Bays (last bay [mm]) & 6 (303) & 5 (643) & 5 (643) \\
+        \quad Skin thickness [mm] & 8.5 & 6 & 7 \\
+        \quad Stringers, upper / lower & 10\,$\times$\,S3 / 10\,$\times$\,S3 & 12\,$\times$\,S1 / 14\,$\times$\,S2 & 10\,$\times$\,S2 / 8\,$\times$\,S1 \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Section 2: main gear -- pylon, $y$ = 2.40--4.46 m}} \\
+        \quad Rib pitch [mm] & 440 & 440 & 440 \\
+        \quad Bays (last bay [mm]) & 5 (294) & 5 (294) & 5 (294) \\
+        \quad Skin thickness [mm] & 7.5 & 6 & 7 \\
+        \quad Stringers, upper / lower & 8\,$\times$\,S4 / 7\,$\times$\,S4 & 22\,$\times$\,S4 / 21\,$\times$\,S4 & 11\,$\times$\,S4 / 9\,$\times$\,S3 \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Section 3: pylon -- tank end, $y$ = 4.46--10.57 m}} \\
+        \quad Rib pitch [mm] & 440 & 440 & 440 \\
+        \quad Bays (last bay [mm]) & 14 (393) & 14 (393) & 14 (393) \\
+        \quad Skin thickness [mm] & 6 & 6 & 6 \\
+        \quad Stringers, upper / lower & 9\,$\times$\,S4 / 7\,$\times$\,S3 & 10\,$\times$\,S4 / 8\,$\times$\,S4 & 9\,$\times$\,S4 / 9\,$\times$\,S4 \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Section 4: tank end -- tip, $y$ = 10.57--12.73 m}} \\
+        \quad Rib pitch [mm] & 800 & 800 & 800 \\
+        \quad Bays (last bay [mm]) & 3 (565) & 3 (565) & 3 (565) \\
+        \quad Skin thickness [mm] & 5 & 3 & 4 \\
+        \quad Stringers, upper / lower & 4\,$\times$\,S4 / 4\,$\times$\,S4 & 8\,$\times$\,S4 / 8\,$\times$\,S4 & 6\,$\times$\,S4 / 6\,$\times$\,S4 \\
+        \midrule
+        Ribs per half wing [--] & 29 & 28 & 28 \\
+        Lowest margin of safety [--] & 1.01 & 1.01 & 1.01 \\
+        \midrule
+        Box mass excl.\ ribs [kg] & 1,569 & 1,577 & 1,568 \\
+        Rib mass [kg] & 100 & 94 & 94 \\
+        \textbf{Total mass [kg]} & \textbf{1,670} & \textbf{1,671} & \textbf{1,662} \\
+        \bottomrule
+        \multicolumn{4}{@{}l}{\footnotesize Stringer types, equal-leg L $a_s \times b_s \times t$ [mm]:} \\
+        \multicolumn{4}{@{}l}{\footnotesize S1 60\,$\times$\,60\,$\times$\,5, S2 60\,$\times$\,60\,$\times$\,4, S3 35\,$\times$\,35\,$\times$\,3, S4 35\,$\times$\,35\,$\times$\,2.5.}
+    \end{tabular}
+\end{table}

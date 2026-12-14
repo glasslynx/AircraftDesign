@@ -1,0 +1,50 @@
+\begin{table}[H]
+    \centering
+    \caption{Full definition of the WP5 wing-box designs (both wings for masses; skin top = bottom; stringers given as number $\times$ type, upper / lower skin; values from optimise\_wp5.py).}
+    \label{tab:designs}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llcccc}
+        \toprule
+        \multicolumn{6}{l}{\textbf{Design A: skin-dominated}} \\
+        \multicolumn{6}{l}{Spar webs (constant): front 7.5 mm, rear 5 mm; no third spar} \\
+        \cmidrule(lr){1-6}
+        Section & $y$ [m] & Rib pitch [mm] & Bays (last bay [mm]) & Skin [mm] & Stringers upper / lower \\
+        \cmidrule(lr){1-6}
+        1 & 0.000--2.403 & 420 & 6 (303) & 8.5 & 10 $\times$ S3 / 10 $\times$ S3 \\
+        2 & 2.403--4.457 & 440 & 5 (294) & 7.5 & 8 $\times$ S4 / 7 $\times$ S4 \\
+        3 & 4.457--10.570 & 440 & 14 (393) & 6 & 9 $\times$ S4 / 7 $\times$ S3 \\
+        4 & 10.570--12.735 & 800 & 3 (565) & 5 & 4 $\times$ S4 / 4 $\times$ S4 \\
+        \cmidrule(lr){1-6}
+        \multicolumn{6}{l}{Ribs per half wing 29; mass box 1,569 kg + ribs 100 kg = \textbf{1,670 kg}; lowest MS 1.01} \\
+        \midrule
+        \multicolumn{6}{l}{\textbf{Design B: stringer-dominated}} \\
+        \multicolumn{6}{l}{Spar webs (constant): front 7.5 mm, rear 5.5 mm; no third spar} \\
+        \cmidrule(lr){1-6}
+        Section & $y$ [m] & Rib pitch [mm] & Bays (last bay [mm]) & Skin [mm] & Stringers upper / lower \\
+        \cmidrule(lr){1-6}
+        1 & 0.000--2.403 & 440 & 5 (643) & 6 & 12 $\times$ S1 / 14 $\times$ S2 \\
+        2 & 2.403--4.457 & 440 & 5 (294) & 6 & 22 $\times$ S4 / 21 $\times$ S4 \\
+        3 & 4.457--10.570 & 440 & 14 (393) & 6 & 10 $\times$ S4 / 8 $\times$ S4 \\
+        4 & 10.570--12.735 & 800 & 3 (565) & 3 & 8 $\times$ S4 / 8 $\times$ S4 \\
+        \cmidrule(lr){1-6}
+        \multicolumn{6}{l}{Ribs per half wing 28; mass box 1,577 kg + ribs 94 kg = \textbf{1,671 kg}; lowest MS 1.01} \\
+        \midrule
+        \multicolumn{6}{l}{\textbf{Design C: spar-dominated, 3-spar inboard}} \\
+        \multicolumn{6}{l}{Spar webs (constant): front 6 mm, rear 4.5 mm; third spar 5.5 mm at 0.45$c$, root to $y$ = 4.457 m} \\
+        \cmidrule(lr){1-6}
+        Section & $y$ [m] & Rib pitch [mm] & Bays (last bay [mm]) & Skin [mm] & Stringers upper / lower \\
+        \cmidrule(lr){1-6}
+        1 & 0.000--2.403 & 440 & 5 (643) & 7 & 10 $\times$ S2 / 8 $\times$ S1 \\
+        2 & 2.403--4.457 & 440 & 5 (294) & 7 & 11 $\times$ S4 / 9 $\times$ S3 \\
+        3 & 4.457--10.570 & 440 & 14 (393) & 6 & 9 $\times$ S4 / 9 $\times$ S4 \\
+        4 & 10.570--12.735 & 800 & 3 (565) & 4 & 6 $\times$ S4 / 6 $\times$ S4 \\
+        \cmidrule(lr){1-6}
+        \multicolumn{6}{l}{Ribs per half wing 28; mass box 1,568 kg + ribs 94 kg = \textbf{1,662 kg}; lowest MS 1.01} \\
+        \midrule
+        \multicolumn{6}{l}{\textbf{Stringer types} (equal-leg L, $a \times b \times t$):} \\
+        \multicolumn{6}{l}{\quad S1 = 60 $\times$ 60 $\times$ 5 mm; S2 = 60 $\times$ 60 $\times$ 4 mm} \\
+        \multicolumn{6}{l}{\quad S3 = 35 $\times$ 35 $\times$ 3 mm; S4 = 35 $\times$ 35 $\times$ 2.5 mm} \\
+        \bottomrule
+    \end{tabular}
+\end{table}

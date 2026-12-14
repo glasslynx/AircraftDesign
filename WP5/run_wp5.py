@@ -162,6 +162,8 @@ def main(argv=None):
     final = cfg.final if cfg.final in results else min(results, key=lambda n: results[n]["metrics"]["mass_total"])
     paths.append(F.fig_all_modes(final, results[final]["bays"], results[final]["ribs"], figs, "ms_final_all_modes.png"))
     paths.append(F.fig_min_all_designs(results, figs))
+    fixed_y = [float(f.split(" m")[0]) for f in results[final]["fixed"]]   # "2.403 m: main gear" -> 2.403
+    paths.append(F.fig_stiffness(results, final, fixed_y, figs))
     paths += F.fig_k_curves(figs)
     paths.append(F.fig_rib_layout(model.ac, model.geom, results, figs))
     s0 = R.stringer_dims(cfg, results[final]["design"], (0.0,))[0]

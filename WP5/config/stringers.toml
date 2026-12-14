@@ -1,9 +1,9 @@
 # =============================================================================
-#  WP5.1 inputs for COLUMN BUCKLING OF THE STRINGERS (columnbuckling.py), group A11.
-#  The wing-box designs themselves (skins, spars, stringer counts and areas) stay in
-#  config/designs.toml; this file only adds what WP5 needs on top of WP4:
-#    1. the rib layout (column length of the stringers = rib pitch), and
-#    2. the L-stringer cross-section (reader WP5.1: L-shaped, no bulbs or lips).
+#  Column-buckling settings and, for WP4-FORMAT designs (config/designs.toml), the rib layout
+#  and L-stringer shape, group A11 (columnbuckling.py, run_wp5.py).
+#    [column]        used for every design.
+#    [ribs], [stringer.*]  used only for plain WP4-format designs. The WP5 designs
+#                    (config/designs_wp5.toml) bring their own ribs and stringer types.
 #  Units: mm, mm2, m for spanwise positions.
 # =============================================================================
 
@@ -40,7 +40,7 @@ extra_y_m  = []
 #          a_mm (flange on the skin), b_mm (standing leg, total height), t_mm (wall)
 #      The stringer area in designs.toml is then REPLACED by this section's area
 #      for the whole analysis (I_xx, stresses, mass), so everything stays consistent.
-#      Optional *_bottom keys (a_bottom_mm, ...) default to the top values.
+#      The bottom-skin stringer is given separately: a_bottom_mm, b_bottom_mm, t_bottom_mm (required).
 # -----------------------------------------------------------------------------
 [stringer.A]
 shape    = "from_area"
@@ -63,3 +63,6 @@ a_over_t = 12.0
 # a_mm  = 40.0
 # b_mm  = 40.0
 # t_mm  = { eta = [0.0, 1.0], val = [3.5, 2.0] }
+# a_bottom_mm = 40.0
+# b_bottom_mm = 40.0
+# t_bottom_mm = { eta = [0.0, 1.0], val = [3.5, 2.0] }

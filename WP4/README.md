@@ -18,7 +18,7 @@ Other commands: `python run_wp4.py vn` (V-n only) and `python run_wp4.py loads` 
 3. Read section 2 of `output/WP4_results.md`. The requirement table shows the worst load case, its value and the utilisation (applied ÷ allowed) for each design. "compliant" means every utilisation is ≤ 1.
 4. Adjust the design and run again.
 
-The values now in `designs.toml` are the group's own designs (stringer counts 6 / 14 / 8, no spar caps, as in the reader). All three meet the requirements. `config/validation_18nov_designs.toml` is only for the comparison with the 18 Nov tool (CHANGELOG section 5).
+The values now in `designs.toml` are the group's own designs (stringer counts 6 / 14 / 8, no spar caps, as in the reader). All three meet the requirements.
 
 ## Folder structure
 
@@ -27,8 +27,7 @@ WP4/
 ├── run_wp4.py               run file (the only file you start)
 ├── config/
 │   ├── aircraft.toml        all aircraft inputs (planform, masses, engine, gear, fuel, V-n, material, requirements)
-│   ├── designs.toml         the three hand-chosen wing-box designs
-│   └── validation_18nov_designs.toml   18 Nov tool designs A/B, for the comparison only
+│   └── designs.toml         the three hand-chosen wing-box designs
 ├── inputs/
 │   ├── airfoil/             NASA SC(2)-0612 coordinates (spar heights, fuel-tank section)
 │   └── flow5/               flow5 strip exports at alpha = 0 and 10 deg
@@ -49,8 +48,7 @@ WP4/
 │   ├── plots.py             all figures
 │   └── report.py            WP4_results.md and the CSV tables
 ├── output/                  written by run_wp4.py (results, tables, figures)
-├── README.md                this file
-└── CHANGELOG.md             what changed relative to the group's code, and why
+└── README.md                this file
 ```
 
 Data flow: `aircraft.toml` → `model.build_model()` (geometry, aero, fuel tank, V-n diagrams, load cases) → `loads.LoadModel.build()` gives each case's distributed loads → `verify.evaluate_design()` computes the section properties, S, M, T, N, the deflection, twist and stresses for every case → `report` and `plots`.

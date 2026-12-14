@@ -1,7 +1,7 @@
 # WP5 (group A11): buckling, tension and the minimum-mass wing box
 
 This folder is a **copy** of the WP4 tool (WP4\WP4, 30 Nov). The `wp4/` package, `run_wp4.py` and the
-WP4 inputs (`config/aircraft.toml`, `config/designs.toml`, `README.md`, `CHANGELOG.md`) describe WP4; the
+WP4 inputs (`config/aircraft.toml`, `config/designs.toml`, `README.md`) describe WP4; the
 original WP4 folder is not used. WP5 adds:
 
 | file | what |

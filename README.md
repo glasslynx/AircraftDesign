@@ -31,8 +31,7 @@ Python 3.11 or newer (the WP4/WP5 tools use `tomllib`).
 pip install numpy scipy matplotlib
 ```
 
-`WP4/requirements.txt` and `WP5/requirements.txt` list the same three packages. The old root
-`V-n_diagrams.py` also needs `astropy`; the WP4/WP5 V-n module does not.
+`WP4/requirements.txt` and `WP5/requirements.txt` list the same three packages.
 
 ## How to run
 
@@ -71,5 +70,4 @@ A skin-dominated 1,670 kg, B stringer-dominated 1,671 kg, C spar-dominated 1,662
 ## Notes
 
 * `WP5/` started as a copy of `WP4/` (its own `wp4/` package and `run_wp4.py`); `WP4/` is kept unchanged as submitted.
-* Root `V-n_diagrams.py` is the group's original V-n script (needs a `V-n diagram settings.txt` that is not in the repo);
-  it is superseded by `WP4/wp4/vn.py`. `engine loads.py` at the root is empty.
+* The group's original V-n script was replaced by `WP4/wp4/vn.py`, which reads `config/aircraft.toml`.

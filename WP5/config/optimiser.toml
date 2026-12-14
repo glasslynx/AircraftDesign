@@ -1,0 +1,87 @@
+# =============================================================================
+#  WP5 minimum-mass optimiser settings (optimise_wp5.py), group A11.
+#
+#  Manufacturable sectioned wing box: 4 sections between ribs that are needed anyway; per
+#  section one rib pitch (20 mm steps, not decreasing towards the tip), one skin thickness
+#  (top = bottom, 0.5 mm steps) and one stringer type and count per skin. Prescribed here: the
+#  three concepts with their skin range, and the 4 stringer types. Optimised: per section the rib
+#  pitch, skin and stringer type and count per skin, and one constant thickness per spar web. Method: top of wp5/optimise.py.
+#  Output: config/designs_wp5.toml (the WP5 designs read by run_wp5.py).
+# =============================================================================
+
+output_designs = "config/designs_wp5.toml"
+workers        = 0             # parallel processes; 0 = all CPU cores
+
+[sections]
+# Section ribs from root to tip: names (root, gear, pylon, tank_end) or numbers in m.
+# tank_end = the fuel-tank closing rib (tank_eta_end in aircraft.toml).
+boundaries    = ["root", "gear", "pylon", "tank_end", "tip"]
+pitch_mm      = [300, 800]     # allowed nominal rib pitch ...
+pitch_step_mm = 20             # ... in 20 mm steps
+monotonic     = true           # rib pitch may not decrease towards the tip
+
+[stringers.types]              # the 4 equal-leg L-stringers for all concepts: [leg a = b, wall t] in mm
+S1 = [60, 5.0]                 # A = 575 mm2
+S2 = [60, 4.0]                 # A = 464 mm2
+S3 = [35, 3.0]                 # A = 201 mm2
+S4 = [35, 2.5]                 # A = 169 mm2
+
+[spars]                        # front, rear and third spar: one web thickness each over the whole span
+t_mm    = [2.0, 20.0]          # allowed range
+step_mm = 0.5                  # thickness is a multiple of this
+
+[skin]                         # skin thickness per section (top = bottom), optimised
+step_mm = 0.5                  # tried in these steps within each concept's skin_mm range
+
+[solver]
+ms_target = 1.01               # every margin of safety >= this
+passes    = 2                  # pass 2: chosen pitches again with the torque of the new shear centre
+
+# -----------------------------------------------------------------------------
+#  Narrowed search (speed). Without it every section tries every pitch, all 16 stringer-type
+#  pairs, every skin and every count in the concept's ranges (about 4.5 min on 4 cores; this
+#  narrowed search about 1 min). The windows below contain the optimum of the full search
+#  (14 Dec) with a margin; the full ranges above stay the hard limits. If a result lands on a
+#  window edge the optimiser says so; then run `python optimise_wp5.py --full` once (ignores this table) and re-centre the windows.
+# -----------------------------------------------------------------------------
+[search]
+pitch_mm = [[380, 720], [380, 800], [380, 600], [600, 800]]          # per section
+types    = [["S1", "S2", "S3"], ["S1", "S2", "S3", "S4"], ["S3", "S4"], ["S3", "S4"]]
+  [search.skin]                # per concept, per section: [thinnest, thickest] skin tried [mm]
+  A = [[7.5, 9.5], [6, 8.5], [5, 7], [5, 6]]
+  B = [[5, 6], [4.5, 6], [5, 6], [3, 4]]
+  C = [[6, 8], [6, 8], [5, 7], [4, 5]]
+  [search.count]               # per concept, per section: [lowest, highest] stringers per skin
+  A = [[7, 13], [5, 13], [5, 12], [4, 7]]
+  B = [[9, 18], [9, 24], [8, 14], [8, 11]]
+  C = [[6, 13], [7, 14], [6, 12], [6, 9]]
+
+# -----------------------------------------------------------------------------
+#  Concepts (the three WP4 philosophies). skin_mm: [thinnest, thickest] skin allowed in every
+#  section (top = bottom, in [skin] step_mm steps); the ranges keep the philosophies apart (A thick,
+#  B thin). stringer_count: allowed stringers per skin in every section.
+# -----------------------------------------------------------------------------
+[[concept]]
+name           = "A"
+label          = "A: skin-dominated"
+philosophy     = """Thick skins carry the bending; few light stringers, two spars.
+Simple to build and inspect, few parts."""
+skin_mm        = [5, 10]       # [thinnest, thickest] skin per section
+stringer_count = [4, 12]
+
+[[concept]]
+name           = "B"
+label          = "B: stringer-dominated"
+philosophy     = """Thin skins, many stringers carry the bending; two spars.
+Small skin panels, but many parts and fasteners."""
+skin_mm        = [3, 6]
+stringer_count = [8, 24]
+
+[[concept]]
+name           = "C"
+label          = "C: spar-dominated, 3-spar inboard"
+philosophy     = """A third spar at 0.45c from the root to the engine pylon rib makes the
+inboard box two-cell (torsion, web shear, fail-safe); medium skin, moderate stringer count."""
+skin_mm        = [4, 8]
+stringer_count = [6, 16]
+third_spar     = { x_c = 0.45, end = "pylon" }

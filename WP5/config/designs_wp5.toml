@@ -1,0 +1,76 @@
+# =============================================================================
+#  WP5 wing-box designs, group A11. Written by optimise_wp5.py on 2026-12-14 13:01
+#  (settings config/optimiser.toml; minimum box + rib mass, every WP5 margin >= 1.01).
+#  Spar webs: one thickness each over the span. [design.sections]: per section the nominal
+#  rib pitch, skin thickness (top = bottom), stringer counts and stringer type per skin;
+#  [design.stringer_types]: equal-leg L [leg, wall] in mm (format: wp5/layout.py).
+#  Read by run_wp5.py. May be edited by hand and re-checked with run_wp5.py.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+[[design]]
+name = "A"
+label = "A: skin-dominated"
+philosophy = """Thick skins carry the bending; few light stringers, two spars.
+Simple to build and inspect, few parts."""
+t_front_spar_mm = 7.5
+t_rear_spar_mm = 5
+  [design.sections]
+  y_m = [0, 2.403, 4.457, 10.57, 12.735]
+  pitch_mm = [420, 440, 440, 800]
+  t_skin_mm = [8.5, 7.5, 6, 5]
+  n_stringers_top = [10, 8, 9, 4]
+  n_stringers_bottom = [10, 7, 7, 4]
+  stringer_top = ["S3", "S4", "S4", "S4"]
+  stringer_bottom = ["S3", "S4", "S3", "S4"]
+  [design.stringer_types]
+  S3 = [35, 3]
+  S4 = [35, 2.5]
+
+# -----------------------------------------------------------------------------
+[[design]]
+name = "B"
+label = "B: stringer-dominated"
+philosophy = """Thin skins, many stringers carry the bending; two spars.
+Small skin panels, but many parts and fasteners."""
+t_front_spar_mm = 7.5
+t_rear_spar_mm = 5.5
+  [design.sections]
+  y_m = [0, 2.403, 4.457, 10.57, 12.735]
+  pitch_mm = [440, 440, 440, 800]
+  t_skin_mm = [6, 6, 6, 3]
+  n_stringers_top = [12, 22, 10, 8]
+  n_stringers_bottom = [14, 21, 8, 8]
+  stringer_top = ["S1", "S4", "S4", "S4"]
+  stringer_bottom = ["S2", "S4", "S4", "S4"]
+  [design.stringer_types]
+  S1 = [60, 5]
+  S2 = [60, 4]
+  S4 = [35, 2.5]
+
+# -----------------------------------------------------------------------------
+[[design]]
+name = "C"
+label = "C: spar-dominated, 3-spar inboard"
+philosophy = """A third spar at 0.45c from the root to the engine pylon rib makes the
+inboard box two-cell (torsion, web shear, fail-safe); medium skin, moderate stringer count."""
+t_front_spar_mm = 6
+t_rear_spar_mm = 4.5
+  [design.mid_spar]
+  x_c = 0.45
+  eta_end = 0.34998037
+  t_mm = 5.5
+  [design.sections]
+  y_m = [0, 2.403, 4.457, 10.57, 12.735]
+  pitch_mm = [440, 440, 440, 800]
+  t_skin_mm = [7, 7, 6, 4]
+  n_stringers_top = [10, 11, 9, 6]
+  n_stringers_bottom = [8, 9, 9, 6]
+  stringer_top = ["S2", "S4", "S4", "S4"]
+  stringer_bottom = ["S1", "S3", "S4", "S4"]
+  [design.stringer_types]
+  S1 = [60, 5]
+  S2 = [60, 4]
+  S3 = [35, 3]
+  S4 = [35, 2.5]
+
